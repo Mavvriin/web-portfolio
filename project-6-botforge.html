@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOTFORGE — Разработка Telegram-ботов и Mini Apps для бизнеса</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #09090B;
+      --surface: #111115;
+      --surface-2: #18181E;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --tg: #2AABEE;
+      --emerald: #10B981;
+      --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    button { font-family: inherit; cursor: pointer; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(9, 9, 11, 0.8); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { height: 70px; display: flex; align-items: center; justify-content: space-between; }
+    .logo {
+      font-weight: 800; font-size: 17px; letter-spacing: 1px; text-decoration: none; color: #fff;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-badge {
+      width: 26px; height: 26px; border-radius: 7px;
+      background: linear-gradient(135deg, var(--tg), var(--emerald));
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: var(--mono); font-size: 12px; color: #09090B; font-weight: 800;
+    }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.15s; }
+    .nav-links a:hover { color: #fff; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 22px; border-radius: 10px; font-size: 14px; font-weight: 600;
+      border: 1px solid transparent; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-grad {
+      background: linear-gradient(135deg, var(--tg), var(--emerald));
+      color: #05080A; font-weight: 700; box-shadow: 0 0 32px rgba(42, 171, 238, 0.28);
+    }
+    .btn-grad:hover { transform: translateY(-1px); box-shadow: 0 0 42px rgba(16, 185, 129, 0.4); }
+    .btn-dark { background: var(--surface-2); border-color: var(--border); color: #fff; }
+    .btn-dark:hover { border-color: rgba(255,255,255,0.28); }
+
+    /* HERO WITH INTERACTIVE TELEGRAM SIMULATOR */
+    .hero {
+      padding: 64px 0 96px;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(42, 171, 238, 0.14), transparent 48%),
+        radial-gradient(circle at 20% 70%, rgba(16, 185, 129, 0.1), transparent 45%);
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(42, 171, 238, 0.1); border: 1px solid rgba(42, 171, 238, 0.3);
+      color: #7DD3FC; margin-bottom: 22px; font-family: var(--mono);
+    }
+    h1 {
+      font-size: clamp(38px, 4.4vw, 56px); line-height: 1.06; font-weight: 800;
+      letter-spacing: -1.6px; margin-bottom: 20px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--tg), var(--emerald));
+      -webkit-background-clip: text; color: transparent;
+    }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 520px; margin-bottom: 30px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+      margin-top: 38px; padding-top: 28px; border-top: 1px solid var(--border);
+    }
+    .hs b { display: block; font-family: var(--mono); font-size: 24px; color: #fff; }
+    .hs small { font-size: 12px; color: var(--muted); }
+
+    /* TELEGRAM PHONE SIMULATOR */
+    .phone-frame {
+      max-width: 400px; margin: 0 auto; width: 100%;
+      background: #0E1621; border: 1px solid rgba(42, 171, 238, 0.35);
+      border-radius: 32px; overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.7), 0 0 50px rgba(42, 171, 238, 0.14);
+    }
+    .tg-header {
+      background: #17212B; padding: 16px 20px;
+      display: flex; align-items: center; gap: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .tg-ava {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--tg), var(--emerald));
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #09090B; font-size: 14px;
+    }
+    .tg-name b { display: block; font-size: 15px; }
+    .tg-name span { font-size: 12px; color: var(--tg); }
+    .tg-chat {
+      height: 390px; padding: 16px; overflow-y: auto;
+      display: flex; flex-direction: column; gap: 10px;
+      background: radial-gradient(circle at 50% 0%, #14202E, #0E1621 75%);
+    }
+    .msg {
+      max-width: 88%; padding: 10px 14px; border-radius: 14px; font-size: 13px; line-height: 1.45;
+      animation: pop 0.2s ease;
+    }
+    @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .msg.bot { background: #182533; color: #E2E8F0; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.user { background: #2B5278; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+    .inline-kb { display: grid; gap: 6px; margin-top: 8px; }
+    .ik-btn {
+      width: 100%; padding: 9px 12px; border-radius: 9px;
+      background: rgba(42, 171, 238, 0.16); border: 1px solid rgba(42, 171, 238, 0.35);
+      color: #7DD3FC; font-size: 12px; font-weight: 600; transition: all 0.15s;
+    }
+    .ik-btn:hover { background: var(--tg); color: #09090B; }
+    .tg-footer {
+      background: #17212B; padding: 12px 16px; font-size: 12px; color: #708499;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    /* SECTIONS */
+    .sec { padding: 88px 0; border-bottom: 1px solid var(--border); }
+    .sec-tag { font-family: var(--mono); font-size: 12px; color: var(--emerald); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 10px; }
+    .sec-h2 { font-size: clamp(28px, 3.4vw, 42px); font-weight: 800; letter-spacing: -1px; margin-bottom: 40px; }
+
+    /* BOT COST ESTIMATOR */
+    .est-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: start; }
+    .feat-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .feat-opt {
+      display: flex; gap: 12px; align-items: flex-start;
+      padding: 18px; border-radius: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      cursor: pointer; transition: border-color 0.2s;
+    }
+    .feat-opt:hover { border-color: rgba(42, 171, 238, 0.5); }
+    .feat-opt input { accent-color: var(--emerald); width: 18px; height: 18px; margin-top: 2px; }
+    .feat-opt b { display: block; font-size: 14px; margin-bottom: 3px; }
+    .feat-opt small { font-size: 12px; color: var(--muted); display: block; }
+    .feat-opt .mono-p { font-family: var(--mono); font-size: 12px; color: var(--tg); margin-top: 6px; display: block; }
+
+    .est-card {
+      background: linear-gradient(160deg, #141820, #0E1015);
+      border: 1px solid rgba(16, 185, 129, 0.35); border-radius: 22px; padding: 32px;
+    }
+    .est-total { font-family: var(--mono); font-size: 38px; font-weight: 700; margin: 8px 0 6px; }
+    .est-days { font-family: var(--mono); font-size: 13px; color: var(--emerald); margin-bottom: 22px; }
+    .est-items { list-style: none; display: grid; gap: 8px; margin-bottom: 24px; font-size: 13px; color: #D4D4D8; }
+    .est-items li { display: flex; justify-content: space-between; border-bottom: 1px dashed rgba(255,255,255,0.08); padding-bottom: 8px; }
+
+    /* CASES */
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .case-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 28px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .case-box:hover { border-color: rgba(42, 171, 238, 0.45); transform: translateY(-3px); }
+    .case-chip {
+      display: inline-block; padding: 4px 10px; border-radius: 6px;
+      background: rgba(16, 185, 129, 0.14); color: #34D399;
+      font-family: var(--mono); font-size: 11px; font-weight: 700; margin-bottom: 14px;
+    }
+    .case-box h3 { font-size: 20px; margin-bottom: 10px; }
+    .case-box p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+    .case-kpi {
+      padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; font-family: var(--mono); font-size: 13px;
+    }
+    .case-kpi b { color: var(--tg); }
+
+    /* FOOTER */
+    footer { padding: 56px 0 32px; background: #060608; }
+    .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 36px; }
+    .f-grid h5 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--tg); margin-bottom: 12px; }
+    .f-grid a, .f-grid p { display: block; color: var(--muted); text-decoration: none; font-size: 13px; margin-bottom: 8px; }
+    .f-end { border-top: 1px solid var(--border); padding-top: 20px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: #71717A; }
+
+    /* MODAL */
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); z-index: 90; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; max-width: 440px; width: 100%; position: relative; }
+    .modal input { width: 100%; padding: 13px 15px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); color: #fff; margin-bottom: 12px; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .est-grid, .feat-list, .cases-grid, .f-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo"><span class="logo-badge">BF</span>BOTFORGE</a>
+      <nav class="nav-links">
+        <a href="#sim">Демо-бот</a>
+        <a href="#estimator">Калькулятор</a>
+        <a href="#cases">Кейсы</a>
+      </nav>
+      <button class="btn btn-grad" onclick="openModal()">Заказать бота</button>
+    </div>
+  </header>
+
+  <section class="hero" id="sim">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="pill">● Python / Aiogram 3 / Telegram Mini Apps</div>
+        <h1>Telegram-боты, которые <span>продают 24/7</span> без абонентской платы</h1>
+        <p>Автоматизируем приём заявок, онлайн-запись, оплату и синхронизацию с CRM и Google Таблицами. Передаём чистый исходный код — никаких ежемесячных платежей конструкторам.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="#estimator" class="btn btn-grad">Оценить стоимость бота</a>
+          <a href="#cases" class="btn btn-dark">Смотреть кейсы</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hs"><b>0 ₽/мес</b><small>без платы конструкторам</small></div>
+          <div class="hs"><b>3–7 дн</b><small>средний срок запуска</small></div>
+          <div class="hs"><b>+38%</b><small>рост конверсии в заявку</small></div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE TELEGRAM SIMULATOR -->
+      <div class="phone-frame">
+        <div class="tg-header">
+          <div class="tg-ava">BF</div>
+          <div class="tg-name">
+            <b>BotForge Demo Bot ✓</b>
+            <span>бот • нажмите кнопку ниже</span>
+          </div>
+        </div>
+        <div class="tg-chat" id="tgChat"></div>
+        <div class="tg-footer">
+          <span>Интерактивный симулятор Telegram</span>
+          <button onclick="resetChat()" style="background:none;border:none;color:var(--tg);font-size:12px;font-weight:700;">↻ Сначала</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="estimator">
+    <div class="wrap">
+      <div class="sec-tag">01 / Конструктор сметы</div>
+      <h2 class="sec-h2">Соберите функционал вашего бота</h2>
+
+      <div class="est-grid">
+        <div class="feat-list" id="featList">
+          <label class="feat-opt">
+            <input type="checkbox" checked disabled data-name="Базовая логика и меню (5–7 шагов)" data-price="15000" data-days="2">
+            <div><b>Базовая логика и меню</b><small>Кнопки, опросник, отправка заявок админу</small><span class="mono-p">15 000 ₽ • 2 дня</span></div>
+          </label>
+          <label class="feat-opt">
+            <input type="checkbox" checked data-name="Интеграция Google Sheets / CRM" data-price="8000" data-days="1">
+            <div><b>Google Sheets / AmoCRM</b><small>Автозапись лидов и статусов в таблицу или CRM</small><span class="mono-p">+ 8 000 ₽ • +1 день</span></div>
+          </label>
+          <label class="feat-opt">
+            <input type="checkbox" data-name="Приём оплат (ЮKassa / Stars)" data-price="12000" data-days="2">
+            <div><b>Приём онлайн-оплат</b><small>ЮKassa, Robokassa, СБП или Telegram Stars</small><span class="mono-p">+ 12 000 ₽ • +2 дня</span></div>
+          </label>
+          <label class="feat-opt">
+            <input type="checkbox" data-name="Админ-панель и рассылки" data-price="9000" data-days="1">
+            <div><b>Админ-панель и рассылки</b><small>Статистика пользователей и сегментные рассылки</small><span class="mono-p">+ 9 000 ₽ • +1 день</span></div>
+          </label>
+          <label class="feat-opt">
+            <input type="checkbox" data-name="Telegram Mini App (WebApp)" data-price="25000" data-days="4">
+            <div><b>Telegram Mini App</b><small>Полноценный веб-каталог с корзиной внутри TG</small><span class="mono-p">+ 25 000 ₽ • +4 дня</span></div>
+          </label>
+          <label class="feat-opt">
+            <input type="checkbox" data-name="Деплой на VPS + мониторинг" data-price="5000" data-days="1">
+            <div><b>Запуск на VPS под ключ</b><small>Настройка сервера, автоперезапуск и резервные копии</small><span class="mono-p">+ 5 000 ₽ • +1 день</span></div>
+          </label>
+        </div>
+
+        <div class="est-card">
+          <div class="sec-tag" style="margin-bottom:4px;">Итоговый расчёт</div>
+          <div class="est-total" id="estTotal">23 000 ₽</div>
+          <div class="est-days" id="estDays">Ориентировочный срок: 3 дня</div>
+          <ul class="est-items" id="estItems"></ul>
+          <button class="btn btn-grad" style="width:100%;" onclick="openModal()">Обсудить проект</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="cases">
+    <div class="wrap">
+      <div class="sec-tag">02 / Реализованные решения</div>
+      <h2 class="sec-h2">Кейсы внедрения в бизнес</h2>
+      <div class="cases-grid">
+        <article class="case-box">
+          <div>
+            <span class="case-chip">АВТОПРОКАТ • SOCHI</span>
+            <h3>Бот бронирования авто 24/7</h3>
+            <p>Выбор дат, фильтрация по классу авто, расчёт залога, загрузка фото прав и автосоздание сделки в AmoCRM.</p>
+          </div>
+          <div class="case-kpi"><span>Конверсия в бронь</span><b>34% (+19%)</b></div>
+        </article>
+        <article class="case-box">
+          <div>
+            <span class="case-chip">МЕДИЦИНА • КЛИНИКА</span>
+            <h3>Бот онлайн-записи и напоминаний</h3>
+            <p>Выбор врача и свободного слота, синхронизация с Google Календарём и автонапоминание за 2 часа до визита.</p>
+          </div>
+          <div class="case-kpi"><span>Снижение неявок</span><b>−42%</b></div>
+        </article>
+        <article class="case-box">
+          <div>
+            <span class="case-chip">E-COMMERCE • MINI APP</span>
+            <h3>Магазин с оплатой внутри Telegram</h3>
+            <p>Интерактивная витрина с корзиной, расчётом доставки СДЭК, оплатой по СБП и трекингом заказа.</p>
+          </div>
+          <div class="case-kpi"><span>Средний чек</span><b>4 850 ₽</b></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <a href="#" class="logo" style="margin-bottom:10px;"><span class="logo-badge">BF</span>BOTFORGE</a>
+          <p>Разработка коммерческих Telegram-ботов, автоворонок и Mini Apps на Python (Aiogram 3).</p>
+        </div>
+        <div>
+          <h5>Решения</h5>
+          <a href="#sim">Боты-визитки</a>
+          <a href="#estimator">Интеграции с CRM</a>
+          <a href="#estimator">Telegram Mini Apps</a>
+        </div>
+        <div>
+          <h5>Процесс</h5>
+          <a href="#estimator">Калькулятор</a>
+          <a href="#cases">Кейсы</a>
+          <a href="#sim">Демо-симулятор</a>
+        </div>
+        <div>
+          <h5>Связь</h5>
+          <p>Telegram: @botforge_dev</p>
+          <p>hello@botforge.io</p>
+          <p>Ответ в течение 15 минут</p>
+        </div>
+      </div>
+      <div class="f-end">
+        <span>© 2026 BOTFORGE STUDIO</span>
+        <span>Демо-проект портфолио • Dark Tech / Linear Style</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="bfModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button onclick="closeModal()" style="position:absolute;top:14px;right:18px;background:none;border:none;color:#fff;font-size:24px;">×</button>
+      <div class="sec-tag">Запуск проекта</div>
+      <h3 style="font-size:22px;margin-bottom:8px;">Обсудить вашего бота</h3>
+      <p id="bfModalSum" style="font-size:13px;color:var(--muted);margin-bottom:16px;"></p>
+      <form onsubmit="event.preventDefault(); alert('Заявка отправлена! Пришлём архитектуру и прототип сценария в Telegram.'); closeModal();">
+        <input type="text" required placeholder="Ваше имя">
+        <input type="text" required placeholder="Ваш @username в Telegram или телефон">
+        <button type="submit" class="btn btn-grad" style="width:100%;">Получить прототип</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Interactive Telegram Simulator
+    const chat = document.getElementById('tgChat');
+    const scenarios = {
+      start: {
+        text: 'Привет! 👋 Я демо-бот <b>BotForge</b>. Покажу, как ваш клиент будет оставлять заявки прямо в Telegram. Выберите действие:',
+        buttons: [
+          { label: '🧮 Рассчитать стоимость', next: 'calc' },
+          { label: '📅 Записаться на услугу', next: 'book' },
+          { label: '🚀 Примеры ниш', next: 'catalog' }
+        ]
+      },
+      calc: {
+        text: 'Отлично! Выберите тип бота для мгновенного расчёта:',
+        buttons: [
+          { label: 'Бот-заявки + Google Sheets (23 000 ₽)', next: 'lead_ok' },
+          { label: 'Магазин с оплатой СБП (35 000 ₽)', next: 'lead_ok' },
+          { label: '← Назад в меню', next: 'start' }
+        ]
+      },
+      book: {
+        text: 'Выберите удобное время для созвона с разработчиком (МСК):',
+        buttons: [
+          { label: 'Сегодня в 16:00', next: 'booked' },
+          { label: 'Завтра в 11:30', next: 'booked' },
+          { label: '← Назад в меню', next: 'start' }
+        ]
+      },
+      catalog: {
+        text: '<b>Популярные ниши для внедрения:</b><br>• Автопрокат — бронь и залог 24/7<br>• Клиники и салоны — онлайн-запись + напоминания<br>• Магазины — Mini App каталог с оплатой СБП',
+        buttons: [
+          { label: '✅ Заказать сборку под ключ', next: 'lead_ok' },
+          { label: '← Назад в меню', next: 'start' }
+        ]
+      },
+      lead_ok: {
+        text: '✅ <b>Заявка #1048 создана!</b><br>Данные мгновенно улетели в Google Таблицу и в рабочий чат менеджера. Вот так же быстро бот будет принимать ваших клиентов!',
+        buttons: [{ label: '↻ Вернуться в главное меню', next: 'start' }]
+      },
+      booked: {
+        text: '📅 <b>Слот забронирован!</b><br>Бот добавил встречу в календарь и пришлёт автоматическое напоминание за 1 час.',
+        buttons: [{ label: '↻ Вернуться в главное меню', next: 'start' }]
+      }
+    };
+
+    function addBotMsg(key) {
+      const sc = scenarios[key];
+      const div = document.createElement('div');
+      div.className = 'msg bot';
+      div.innerHTML = `<div>${sc.text}</div>`;
+      if (sc.buttons) {
+        const kb = document.createElement('div');
+        kb.className = 'inline-kb';
+        sc.buttons.forEach(b => {
+          const btn = document.createElement('button');
+          btn.className = 'ik-btn';
+          btn.textContent = b.label;
+          btn.onclick = () => {
+            const u = document.createElement('div');
+            u.className = 'msg user';
+            u.textContent = b.label;
+            chat.appendChild(u);
+            chat.scrollTop = chat.scrollHeight;
+            setTimeout(() => addBotMsg(b.next), 220);
+          };
+          kb.appendChild(btn);
+        });
+        div.appendChild(kb);
+      }
+      chat.appendChild(div);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function resetChat() {
+      chat.innerHTML = '';
+      addBotMsg('start');
+    }
+    resetChat();
+
+    // Cost Estimator
+    function recalcBot() {
+      const checks = Array.from(document.querySelectorAll('#featList input:checked'));
+      let total = 0, days = 0;
+      const ul = document.getElementById('estItems');
+      ul.innerHTML = '';
+      checks.forEach(c => {
+        const p = Number(c.dataset.price);
+        total += p;
+        days += Number(c.dataset.days);
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${c.dataset.name}</span><b style="font-family:var(--mono);">${p.toLocaleString('ru-RU')} ₽</b>`;
+        ul.appendChild(li);
+      });
+      document.getElementById('estTotal').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('estDays').textContent = `Ориентировочный срок: ${days} дн.`;
+    }
+    document.querySelectorAll('#featList input').forEach(i => i.addEventListener('change', recalcBot));
+    recalcBot();
+
+    function openModal() {
+      document.getElementById('bfModalSum').textContent = `Выбранная конфигурация: ${document.getElementById('estTotal').textContent} (${document.getElementById('estDays').textContent})`;
+      document.getElementById('bfModal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('bfModal').classList.remove('open'); }
+  </script>
+</body>
+</html>

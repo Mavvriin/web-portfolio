@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATELIER NORD — Архитектурное бюро и дизайн интерьеров</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --surface: #eae5db;
+      --card: #fcfbf8;
+      --ink: #1d1b18;
+      --muted: #6e675e;
+      --accent: #9a6b47;
+      --line: rgba(29, 27, 24, 0.14);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* EDITORIAL ASYMMETRIC HERO */
+    .hero-editorial {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 100vh;
+      border-bottom: 1px solid var(--line);
+    }
+    .side-rail {
+      background: var(--bg);
+      border-right: 1px solid var(--line);
+      padding: 36px 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .rail-logo {
+      font-family: var(--serif); font-size: 26px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase; text-decoration: none; color: var(--ink);
+      line-height: 1.1;
+    }
+    .rail-logo small {
+      display: block; font-family: var(--sans); font-size: 10px;
+      letter-spacing: 2.5px; color: var(--muted); margin-top: 6px; font-weight: 500;
+    }
+    .rail-nav { display: grid; gap: 14px; margin: 40px 0; }
+    .rail-nav a {
+      text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 500;
+      letter-spacing: 1px; text-transform: uppercase;
+      display: flex; justify-content: space-between; padding-bottom: 10px;
+      border-bottom: 1px solid var(--line); transition: color 0.2s, padding-left 0.2s;
+    }
+    .rail-nav a:hover { color: var(--accent); padding-left: 6px; }
+    .manifesto {
+      font-family: var(--serif); font-size: 20px; font-style: italic;
+      line-height: 1.38; color: #3d3832; margin-bottom: 24px;
+    }
+    .rail-foot { font-size: 12px; color: var(--muted); }
+
+    /* RIGHT FULL-HEIGHT SLIDER */
+    .hero-gallery {
+      position: relative; overflow: hidden; min-height: 100vh; background: #1d1b18;
+    }
+    .slide {
+      position: absolute; inset: 0; opacity: 0; transition: opacity 0.65s ease;
+      pointer-events: none;
+    }
+    .slide.active { opacity: 1; pointer-events: auto; }
+    .slide img { width: 100%; height: 100%; object-fit: cover; }
+    .slide::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(29,27,24,0.18) 0%, rgba(29,27,24,0.05) 45%, rgba(29,27,24,0.78) 100%);
+    }
+    .slide-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+      padding: 48px 56px;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 32px;
+      color: #fcfbf8;
+    }
+    .slide-counter {
+      font-family: var(--serif); font-size: 56px; line-height: 1; font-weight: 600;
+      margin-bottom: 10px; letter-spacing: 2px;
+    }
+    .slide-counter span { font-size: 22px; opacity: 0.6; }
+    .slide-title {
+      font-family: var(--serif); font-size: clamp(32px, 3.8vw, 54px);
+      line-height: 1.05; font-weight: 600; margin-bottom: 8px;
+    }
+    .slide-meta { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.82; }
+    .slider-controls { display: flex; gap: 12px; align-items: center; }
+    .s-btn {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: rgba(252,251,248,0.14); backdrop-filter: blur(10px);
+      border: 1px solid rgba(252,251,248,0.4); color: #fff; font-size: 20px;
+      transition: all 0.2s;
+    }
+    .s-btn:hover { background: #fcfbf8; color: var(--ink); }
+
+    /* MARQUEE */
+    .marquee {
+      padding: 18px 0; border-bottom: 1px solid var(--line);
+      overflow: hidden; white-space: nowrap; background: var(--card);
+    }
+    .marquee-track {
+      display: inline-flex; gap: 40px; animation: marq 32s linear infinite;
+      font-family: var(--serif); font-size: 22px; font-style: italic; color: var(--muted);
+    }
+    @keyframes marq { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* MAIN CONTAINER */
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 100px 44px; }
+    .ed-head {
+      display: grid; grid-template-columns: 0.45fr 1fr; gap: 40px; align-items: end;
+      margin-bottom: 56px; padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .ed-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+    .ed-title { font-family: var(--serif); font-size: clamp(36px, 4.4vw, 60px); line-height: 1.04; font-weight: 600; }
+
+    /* PORTFOLIO FILTER & STAGGERED MASONRY */
+    .filter-bar { display: flex; gap: 10px; margin-bottom: 44px; flex-wrap: wrap; }
+    .f-btn {
+      padding: 10px 22px; border-radius: 999px;
+      background: transparent; border: 1px solid var(--line);
+      color: var(--ink); font-size: 13px; font-weight: 500; transition: all 0.2s;
+    }
+    .f-btn.active, .f-btn:hover { background: var(--ink); color: var(--card); border-color: var(--ink); }
+
+    .stagger-grid {
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 36px; align-items: start;
+    }
+    .proj-card { cursor: pointer; transition: transform 0.35s ease; }
+    .proj-card:hover { transform: translateY(-6px); }
+    .proj-card.wide { grid-column: span 7; }
+    .proj-card.tall { grid-column: span 5; margin-top: 56px; }
+    .proj-img-wrap {
+      overflow: hidden; border-radius: 6px; margin-bottom: 16px; background: var(--surface);
+    }
+    .proj-card.wide .proj-img-wrap { aspect-ratio: 16 / 10; }
+    .proj-card.tall .proj-img-wrap { aspect-ratio: 4 / 5; }
+    .proj-img-wrap img {
+      width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+    }
+    .proj-card:hover .proj-img-wrap img { transform: scale(1.05); }
+    .proj-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 6px; }
+    .proj-card h3 { font-family: var(--serif); font-size: 28px; font-weight: 600; }
+    .proj-card p { font-size: 14px; color: var(--muted); }
+    .proj-card.hidden { display: none; }
+
+    /* COMPOSITION TABS */
+    .tabs-shell {
+      display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center;
+      background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 48px;
+    }
+    .tab-btns { display: grid; gap: 10px; margin-bottom: 28px; }
+    .t-btn {
+      text-align: left; padding: 16px 20px; border: none; background: transparent;
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--serif); font-size: 24px; color: var(--muted); transition: all 0.2s;
+    }
+    .t-btn.active { color: var(--ink); border-bottom-color: var(--accent); font-weight: 700; padding-left: 10px; }
+    .t-btn span { font-family: var(--sans); font-size: 12px; color: var(--accent); }
+    .tab-desc { font-size: 15px; color: #3f3a34; margin-bottom: 16px; }
+    .tab-list { list-style: none; display: grid; gap: 8px; font-size: 14px; color: var(--muted); }
+    .tab-preview {
+      position: relative; border-radius: 8px; overflow: hidden; aspect-ratio: 4 / 3;
+    }
+    .tab-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .tab-caption {
+      position: absolute; bottom: 16px; left: 16px;
+      background: rgba(252,251,248,0.92); padding: 8px 14px; border-radius: 4px;
+      font-size: 12px; font-weight: 600; color: var(--ink);
+    }
+
+    /* CALCULATOR */
+    .calc-box {
+      background: #1d1b18; color: #f4f1ea; border-radius: 14px; padding: 56px;
+      display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 56px; align-items: center;
+    }
+    .range-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+    .area-val { font-family: var(--serif); font-size: 48px; color: #e2b896; }
+    input[type="range"].arch-range {
+      width: 100%; accent-color: #e2b896; height: 6px; margin-bottom: 32px; cursor: pointer;
+    }
+    .tariff-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tar-btn {
+      padding: 18px; border-radius: 8px; text-align: left;
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.14);
+      color: #f4f1ea; transition: all 0.2s;
+    }
+    .tar-btn.active { background: #e2b896; color: #1d1b18; border-color: #e2b896; }
+    .tar-btn b { display: block; font-size: 14px; margin-bottom: 4px; }
+    .tar-btn small { font-size: 12px; opacity: 0.8; }
+    .calc-result {
+      border-left: 1px solid rgba(255,255,255,0.15); padding-left: 44px;
+    }
+    .calc-price { font-family: var(--serif); font-size: 54px; line-height: 1.05; color: #fff; margin: 10px 0; }
+    .btn-light {
+      display: inline-block; margin-top: 20px; padding: 15px 30px; border-radius: 4px;
+      background: #f4f1ea; color: #1d1b18; border: none; font-size: 13px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+    }
+
+    /* REVIEWS + FAQ */
+    .bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+    .quote-card {
+      padding: 28px 0; border-bottom: 1px solid var(--line);
+    }
+    .quote-card blockquote { font-family: var(--serif); font-size: 24px; font-style: italic; line-height: 1.35; margin-bottom: 12px; }
+    .quote-card cite { font-style: normal; font-size: 13px; color: var(--muted); }
+    .faq-row { border-bottom: 1px solid var(--line); }
+    .faq-btn {
+      width: 100%; background: none; border: none; padding: 22px 0; text-align: left;
+      font-family: var(--serif); font-size: 23px; font-weight: 600; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq-body { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; color: var(--muted); font-size: 14px; }
+    .faq-row.open .faq-body { max-height: 180px; padding-bottom: 20px; }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--line); background: var(--surface); padding: 72px 44px 36px;
+    }
+    .f-grid {
+      max-width: 1320px; margin: 0 auto 44px;
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px;
+    }
+    .f-grid h5 { font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--accent); margin-bottom: 16px; }
+    .f-grid a, .f-grid p { display: block; color: var(--muted); text-decoration: none; font-size: 14px; margin-bottom: 8px; }
+    .f-bottom {
+      max-width: 1320px; margin: 0 auto; padding-top: 22px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--muted);
+    }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(29,27,24,0.75); backdrop-filter: blur(6px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--card); border-radius: 10px; max-width: 820px; width: 100%;
+      overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; position: relative;
+    }
+    .modal-card img { width: 100%; height: 100%; object-fit: cover; min-height: 360px; }
+    .modal-info { padding: 36px; }
+    .m-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 28px; color: var(--ink); }
+
+    @media (max-width: 1024px) {
+      .hero-editorial, .ed-head, .tabs-shell, .calc-box, .bottom-grid, .f-grid, .modal-card { grid-template-columns: 1fr; }
+      .proj-card.wide, .proj-card.tall { grid-column: span 12; margin-top: 0; }
+      .calc-result { border-left: none; padding-left: 0; border-top: 1px solid rgba(255,255,255,0.15); padding-top: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <section class="hero-editorial">
+    <aside class="side-rail">
+      <div>
+        <a href="#" class="rail-logo">ATELIER<br>NORD<small>Architecture & Interior</small></a>
+        <nav class="rail-nav">
+          <a href="#portfolio">Проекты <span>01</span></a>
+          <a href="#composition">Состав <span>02</span></a>
+          <a href="#calculator">Калькулятор <span>03</span></a>
+          <a href="#reviews">Отзывы и FAQ <span>04</span></a>
+        </nav>
+      </div>
+      <div>
+        <p class="manifesto">«Тихая архитектура из натурального камня, тёплого дуба и естественного света — пространства, которые не стареют.»</p>
+        <div class="rail-foot">Москва • Санкт-Петербург<br>+7 (495) 740-18-90</div>
+      </div>
+    </aside>
+
+    <div class="hero-gallery" id="heroGallery">
+      <div class="slide active">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1600&q=85" alt="Резиденция в Хамовниках">
+        <div class="slide-overlay">
+          <div>
+            <div class="slide-counter">01 <span>/ 04</span></div>
+            <h1 class="slide-title">Резиденция в Хамовниках</h1>
+            <div class="slide-meta">Квартира • 142 м² • Травертин и белёный дуб</div>
+          </div>
+          <div class="slider-controls">
+            <button class="s-btn" onclick="changeSlide(-1)">←</button>
+            <button class="s-btn" onclick="changeSlide(1)">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85" alt="Вилла в Репино">
+        <div class="slide-overlay">
+          <div>
+            <div class="slide-counter">02 <span>/ 04</span></div>
+            <h1 class="slide-title">Вилла в Репино</h1>
+            <div class="slide-meta">Загородный дом • 280 м² • Панорамное остекление</div>
+          </div>
+          <div class="slider-controls">
+            <button class="s-btn" onclick="changeSlide(-1)">←</button>
+            <button class="s-btn" onclick="changeSlide(1)">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=85" alt="Пентхаус на Патриарших">
+        <div class="slide-overlay">
+          <div>
+            <div class="slide-counter">03 <span>/ 04</span></div>
+            <h1 class="slide-title">Пентхаус на Патриарших</h1>
+            <div class="slide-meta">Квартира • 195 м² • Тёплый минимализм</div>
+          </div>
+          <div class="slider-controls">
+            <button class="s-btn" onclick="changeSlide(-1)">←</button>
+            <button class="s-btn" onclick="changeSlide(1)">→</button>
+          </div>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=85" alt="Галерея и офис">
+        <div class="slide-overlay">
+          <div>
+            <div class="slide-counter">04 <span>/ 04</span></div>
+            <h1 class="slide-title">Штаб-квартира Forma</h1>
+            <div class="slide-meta">Коммерция • 310 м² • Бетон и латунь</div>
+          </div>
+          <div class="slider-controls">
+            <button class="s-btn" onclick="changeSlide(-1)">←</button>
+            <button class="s-btn" onclick="changeSlide(1)">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span>Архитектурное проектирование</span><span>•</span>
+      <span>Авторский дизайн интерьеров</span><span>•</span>
+      <span>Комплектация под ключ</span><span>•</span>
+      <span>Реализация с точностью до миллиметра</span><span>•</span>
+      <span>Архитектурное проектирование</span><span>•</span>
+      <span>Авторский дизайн интерьеров</span><span>•</span>
+      <span>Комплектация под ключ</span><span>•</span>
+    </div>
+  </div>
+
+  <section class="wrap" id="portfolio">
+    <div class="ed-head">
+      <div class="ed-label">01 — Избранные работы</div>
+      <h2 class="ed-title">Реализованные интерьеры и архитектура</h2>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="f-btn active" data-cat="all">Все проекты</button>
+      <button class="f-btn" data-cat="apt">Квартиры</button>
+      <button class="f-btn" data-cat="house">Загородные дома</button>
+      <button class="f-btn" data-cat="comm">Коммерция</button>
+    </div>
+
+    <div class="stagger-grid" id="portfolioGrid">
+      <article class="proj-card wide" data-cat="apt" data-id="0">
+        <div class="proj-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="ЖК Садовые Кварталы">
+        </div>
+        <div class="proj-meta"><span>Квартиры</span><span>142 м² • 2026</span></div>
+        <h3>Апартаменты в «Садовых Кварталах»</h3>
+        <p>Объединение двух квартир, скрытая кухня из шпона ореха и сценарии биодинамического света.</p>
+      </article>
+
+      <article class="proj-card tall" data-cat="house" data-id="1">
+        <div class="proj-img-wrap">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85" alt="Дом у озера">
+        </div>
+        <div class="proj-meta"><span>Загородные дома</span><span>280 м² • 2025</span></div>
+        <h3>Дом с патио в Репино</h3>
+        <p>Архитектура единого объёма с перетекающей террасой и каминной зоной.</p>
+      </article>
+
+      <article class="proj-card tall" data-cat="comm" data-id="2" style="margin-top:0;">
+        <div class="proj-img-wrap">
+          <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85" alt="Бутик-офис">
+        </div>
+        <div class="proj-meta"><span>Коммерция</span><span>310 м² • 2026</span></div>
+        <h3>Бутик-офис инвестиционного фонда</h3>
+        <p>Акустические перегородки, переговорные с панорамным видом и лаунж-библиотека.</p>
+      </article>
+
+      <article class="proj-card wide" data-cat="apt" data-id="3" style="margin-top:44px;">
+        <div class="proj-img-wrap">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1200&q=85" alt="Светлая гостиная">
+        </div>
+        <div class="proj-meta"><span>Квартиры</span><span>96 м² • 2025</span></div>
+        <h3>Монохром на Якиманке</h3>
+        <p>Светлый интерьер для молодой семьи с тактильной штукатуркой и встроенным хранением.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="composition" style="padding-top:20px;">
+    <div class="ed-head">
+      <div class="ed-label">02 — Методология</div>
+      <h2 class="ed-title">Что входит в состав дизайн-проекта</h2>
+    </div>
+
+    <div class="tabs-shell">
+      <div>
+        <div class="tab-btns" id="tabBtns">
+          <button class="t-btn active" data-tab="0">Планировочное решение <span>01</span></button>
+          <button class="t-btn" data-tab="1">3D-визуализация <span>02</span></button>
+          <button class="t-btn" data-tab="2">Рабочие чертежи <span>03</span></button>
+          <button class="t-btn" data-tab="3">Авторский надзор <span>04</span></button>
+        </div>
+        <p class="tab-desc" id="tabDesc"></p>
+        <ul class="tab-list" id="tabList"></ul>
+      </div>
+      <div class="tab-preview">
+        <img id="tabImg" src="" alt="Превью этапа">
+        <div class="tab-caption" id="tabCaption"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="calculator" style="padding-top:20px;">
+    <div class="calc-box">
+      <div>
+        <div class="ed-label" style="color:#e2b896;margin-bottom:14px;">03 — Расчёт бюджета</div>
+        <h2 class="ed-title" style="color:#fff;margin-bottom:28px;">Рассчитайте стоимость проекта</h2>
+        <div class="range-head">
+          <span>Площадь объекта</span>
+          <span class="area-val" id="areaVal">110 м²</span>
+        </div>
+        <input type="range" min="40" max="300" step="5" value="110" class="arch-range" id="areaRange">
+
+        <div class="tariff-grid" id="tariffGrid">
+          <button class="tar-btn" data-rate="2800" data-weeks="4">
+            <b>Планировка</b><small>2 800 ₽ / м²</small>
+          </button>
+          <button class="tar-btn active" data-rate="4900" data-weeks="8">
+            <b>Полный проект</b><small>4 900 ₽ / м²</small>
+          </button>
+          <button class="tar-btn" data-rate="6800" data-weeks="10">
+            <b>Под ключ + надзор</b><small>6 800 ₽ / м²</small>
+          </button>
+        </div>
+      </div>
+
+      <div class="calc-result">
+        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e2b896;">Ориентировочная стоимость</div>
+        <div class="calc-price" id="calcPrice">539 000 ₽</div>
+        <div id="calcWeeks" style="font-size:14px;color:#bfb7ac;">Срок разработки альбома: ~8 недель</div>
+        <button class="btn-light" onclick="alert('Запрос на смету отправлен! Архитектор свяжется с вами в течение дня.')">Запросить подробную смету</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="reviews" style="padding-top:20px;">
+    <div class="bottom-grid">
+      <div>
+        <div class="ed-label" style="margin-bottom:14px;">04 — Отзывы клиентов</div>
+        <div class="quote-card">
+          <blockquote>«Реализация совпала с 3D-рендерами на 99%. Строители отдельно похвалили детализацию узлов и электрики — ни одного простоя за 7 месяцев ремонта.»</blockquote>
+          <cite>Елена и Михаил С. — ЖК «Садовые Кварталы», 142 м²</cite>
+        </div>
+        <div class="quote-card">
+          <blockquote>«Бюро взяло на себя всю комплектацию и переговоры с поставщиками. Мы заехали в полностью готовый дом с текстилем и посудой.»</blockquote>
+          <cite>Андрей Т. — Загородный дом в Репино, 280 м²</cite>
+        </div>
+      </div>
+
+      <div>
+        <div class="ed-label" style="margin-bottom:14px;">05 — Частые вопросы</div>
+        <div class="faq-row open">
+          <button class="faq-btn">На каком этапе лучше обращаться в бюро?<span>+</span></button>
+          <div class="faq-body">Оптимально — за 2–3 месяца до получения ключей. Мы успеем разработать планировку, согласовать перепланировку и подготовить рабочие чертежи к выходу строителей.</div>
+        </div>
+        <div class="faq-row">
+          <button class="faq-btn">Учитываете ли вы наш бюджет на ремонт?<span>+</span></button>
+          <div class="faq-body">Да. Ещё до старта визуализации мы фиксируем целевой бюджет и закладываем в проект реальные позиции материалов и мебели, доступные на рынке.</div>
+        </div>
+        <div class="faq-row">
+          <button class="faq-btn">Работаете ли вы с объектами в других городах?<span>+</span></button>
+          <div class="faq-body">Мы проектируем объекты по всей России и Европе: выезжаем на первичные обмеры и ключевые этапы приёмки, а надзор ведём онлайн и очно.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="f-grid">
+      <div>
+        <a href="#" class="rail-logo" style="font-size:22px;display:block;margin-bottom:12px;">ATELIER NORD</a>
+        <p>Архитектурное бюро полного цикла. Проектируем частные резиденции и коммерческие пространства с 2016 года.</p>
+      </div>
+      <div>
+        <h5>Навигация</h5>
+        <a href="#portfolio">Портфолио</a>
+        <a href="#composition">Состав проекта</a>
+        <a href="#calculator">Калькулятор</a>
+        <a href="#reviews">FAQ</a>
+      </div>
+      <div>
+        <h5>Услуги</h5>
+        <a href="#composition">Дизайн квартир</a>
+        <a href="#composition">Загородные дома</a>
+        <a href="#composition">Комплектация</a>
+        <a href="#composition">Авторский надзор</a>
+      </div>
+      <div>
+        <h5>Студия</h5>
+        <p>Москва, ул. Малая Бронная, 24</p>
+        <p>hello@ateliernord.ru</p>
+        <p>+7 (495) 740-18-90</p>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 ATELIER NORD</span>
+      <span>Демо-проект портфолио • Редакционная сетка</span>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="projModal">
+    <div class="modal-card">
+      <button class="m-close" onclick="closeProjModal()">×</button>
+      <img id="mImg" src="" alt="Проект">
+      <div class="modal-info">
+        <div class="ed-label" id="mMeta" style="margin-bottom:8px;"></div>
+        <h3 id="mTitle" style="font-family:var(--serif);font-size:34px;line-height:1.1;margin-bottom:14px;"></h3>
+        <p id="mText" style="font-size:14px;color:var(--muted);margin-bottom:18px;"></p>
+        <div id="mSpecs" style="font-size:13px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:6px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Hero slider
+    const slides = document.querySelectorAll('.slide');
+    let sIdx = 0;
+    function changeSlide(dir) {
+      slides[sIdx].classList.remove('active');
+      sIdx = (sIdx + dir + slides.length) % slides.length;
+      slides[sIdx].classList.add('active');
+    }
+
+    // Portfolio filter
+    document.querySelectorAll('#filterBar .f-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterBar .f-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const cat = btn.dataset.cat;
+        document.querySelectorAll('.proj-card').forEach(card => {
+          card.classList.toggle('hidden', cat !== 'all' && card.dataset.cat !== cat);
+        });
+      });
+    });
+
+    // Project modal data
+    const projectsData = [
+      {
+        meta: 'Квартиры • 142 м² • 2026',
+        title: 'Апартаменты в «Садовых Кварталах»',
+        img: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=85',
+        text: 'Сложная перепланировка с выделением мастер-блока, гардеробной и просторной кухни-гостиной. В отделке использованы натуральный травертин, шпон американского ореха и латунь.',
+        specs: ['Срок проектирования: 8 недель', 'Реализация: 7 месяцев под ключ', 'Локация: Москва, Хамовники']
+      },
+      {
+        meta: 'Загородные дома • 280 м² • 2025',
+        title: 'Дом с патио в Репино',
+        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=85',
+        text: 'Одноэтажная резиденция среди сосен с витражным остеклением в пол, дровяным камином и SPA-зоной.',
+        specs: ['Срок проектирования: 10 недель', 'Реализация: 11 месяцев', 'Локация: Санкт-Петербург, Репино']
+      },
+      {
+        meta: 'Коммерция • 310 м² • 2026',
+        title: 'Бутик-офис инвестиционного фонда',
+        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1000&q=85',
+        text: 'Представительское пространство с приватными переговорными, звукоизоляцией класса А и камерной библиотекой.',
+        specs: ['Срок проектирования: 6 недель', 'Реализация: 4 месяца', 'Локация: Москва-Сити']
+      },
+      {
+        meta: 'Квартиры • 96 м² • 2025',
+        title: 'Монохром на Якиманке',
+        img: 'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85',
+        text: 'Спокойный светлый интерьер с фактурной известковой штукатуркой, скрытыми дверями и встроенной мебелью по эскизам бюро.',
+        specs: ['Срок проектирования: 7 недель', 'Реализация: 6 месяцев', 'Локация: Москва, Якиманка']
+      }
+    ];
+    document.querySelectorAll('.proj-card').forEach(c => {
+      c.addEventListener('click', () => {
+        const d = projectsData[Number(c.dataset.id)];
+        document.getElementById('mMeta').textContent = d.meta;
+        document.getElementById('mTitle').textContent = d.title;
+        document.getElementById('mImg').src = d.img;
+        document.getElementById('mText').textContent = d.text;
+        document.getElementById('mSpecs').innerHTML = d.specs.map(s => `<div>— ${s}</div>`).join('');
+        document.getElementById('projModal').classList.add('open');
+      });
+    });
+    function closeProjModal() { document.getElementById('projModal').classList.remove('open'); }
+
+    // Composition tabs
+    const tabData = [
+      {
+        desc: 'Проводим лазерные обмеры и разрабатываем 3–4 варианта эргономичной планировки с учётом сценариев жизни каждого члена семьи.',
+        list: ['• Обмерный чертёж с привязкой коммуникаций', '• План демонтажа и монтажа перегородок', '• Расстановка мебели и оборудования в масштабе'],
+        img: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85',
+        cap: 'Этап 01 • Срок: 10–14 дней'
+      },
+      {
+        desc: 'Создаём фотореалистичные 3D-визуализации каждого помещения в дневном и вечернем сценариях освещения.',
+        list: ['• Подбор фактур, палитры и натуральных материалов', '• 4–6 ракурсов на каждую комнату', '• Два раунда правок до полного согласования'],
+        img: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85',
+        cap: 'Этап 02 • Срок: 3 недели'
+      },
+      {
+        desc: 'Выпускаем подробный альбом технической документации (45–80 листов), по которому строители работают без вопросов и ошибок.',
+        list: ['• Планы электрики, розеток и сценариев света', '• Развёртки всех стен и раскладка плитки', '• Узлы примыканий, чертежи заказной мебели'],
+        img: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1200&q=85',
+        cap: 'Этап 03 • Срок: 2–3 недели'
+      },
+      {
+        desc: 'Регулярно выезжаем на стройку, контролируем соответствие чертежам, утверждаем выкрасы и координируем подрядчиков.',
+        list: ['• Еженедельные выезды и фотоотчёт в журнале надзора', '• Проверка счетов и графика поставок', '• Финальное декорирование и текстиль'],
+        img: 'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=85',
+        cap: 'Этап 04 • Весь срок ремонта'
+      }
+    ];
+    function renderTab(i) {
+      const t = tabData[i];
+      document.getElementById('tabDesc').textContent = t.desc;
+      document.getElementById('tabList').innerHTML = t.list.map(x => `<li>${x}</li>`).join('');
+      document.getElementById('tabImg').src = t.img;
+      document.getElementById('tabCaption').textContent = t.cap;
+      document.querySelectorAll('#tabBtns .t-btn').forEach((b, idx) => b.classList.toggle('active', idx === i));
+    }
+    document.querySelectorAll('#tabBtns .t-btn').forEach(b => b.addEventListener('click', () => renderTab(Number(b.dataset.tab))));
+    renderTab(0);
+
+    // Calculator
+    let rate = 4900, weeks = 8;
+    const areaRange = document.getElementById('areaRange');
+    function updateCalc() {
+      const area = Number(areaRange.value);
+      document.getElementById('areaVal').textContent = `${area} м²`;
+      const sum = area * rate;
+      document.getElementById('calcPrice').textContent = `${sum.toLocaleString('ru-RU')} ₽`;
+      const adjWeeks = Math.round(weeks + (area > 160 ? 2 : 0));
+      document.getElementById('calcWeeks').textContent = `Срок разработки альбома: ~${adjWeeks} недель`;
+    }
+    areaRange.addEventListener('input', updateCalc);
+    document.querySelectorAll('#tariffGrid .tar-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('#tariffGrid .tar-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        rate = Number(b.dataset.rate);
+        weeks = Number(b.dataset.weeks);
+        updateCalc();
+      });
+    });
+    updateCalc();
+
+    // FAQ
+    document.querySelectorAll('.faq-btn').forEach(b => {
+      b.addEventListener('click', () => b.parentElement.classList.toggle('open'));
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DENTAL LAB — Клиника цифровой стоматологии</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --sand: #E7E5E4;
+      --white: #FFFFFF;
+      --ink: #0F172A;
+      --muted: #64748B;
+      --sage: #0D9488;
+      --sage-soft: #E6F7F5;
+      --line: rgba(15, 23, 42, 0.09);
+      --sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 36px; }
+
+    /* HEADER */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(248, 250, 252, 0.86); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      font-size: 18px; font-weight: 800; letter-spacing: 1.5px; text-decoration: none; color: var(--ink);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-pill {
+      width: 10px; height: 10px; border-radius: 50%; background: var(--sage); display: inline-block;
+    }
+    nav { display: flex; gap: 32px; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 14px; font-weight: 600; transition: color 0.2s; }
+    nav a:hover { color: var(--sage); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; font-size: 14px; font-weight: 700;
+      border: 1px solid transparent; text-decoration: none; transition: all 0.2s;
+    }
+    .btn-sage { background: var(--sage); color: #fff; box-shadow: 0 10px 24px rgba(13, 148, 136, 0.22); }
+    .btn-sage:hover { background: #0B7A70; transform: translateY(-1px); }
+    .btn-ghost { background: var(--white); color: var(--ink); border-color: var(--line); }
+
+    /* ASYMMETRIC HERO */
+    .hero {
+      padding: 52px 0 88px;
+      background: radial-gradient(circle at 15% 20%, rgba(13,148,136,0.08), transparent 45%), var(--bg);
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 56px; align-items: center;
+    }
+    .kicker {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sand); color: #6B5B45;
+      padding: 7px 16px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.5px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(38px, 4.4vw, 58px); line-height: 1.08; font-weight: 800;
+      letter-spacing: -1.5px; margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-family: var(--serif); font-style: italic; font-weight: 600;
+      color: var(--sage); font-size: 1.12em;
+    }
+    .hero p { font-size: 16px; color: var(--muted); margin-bottom: 32px; max-width: 440px; }
+    .hero-features { display: grid; gap: 12px; margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+    .hf-item { font-size: 14px; color: #334155; display: flex; align-items: center; gap: 10px; }
+    .hf-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+
+    .hero-visual { position: relative; }
+    .hero-photo {
+      width: 100%; height: 560px; border-radius: 28px; overflow: hidden;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, 0.12);
+    }
+    .hero-photo img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* GLASS CARD OVER PHOTO CORNER */
+    .glass-rating {
+      position: absolute; bottom: 28px; left: -32px;
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 22px; padding: 22px 26px; width: 320px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14);
+    }
+    .gr-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .gr-score { font-size: 26px; font-weight: 800; color: var(--ink); }
+    .gr-stars { color: #F59E0B; font-size: 15px; letter-spacing: 2px; }
+    .gr-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    /* SECTIONS */
+    .sec { padding: 88px 0; }
+    .sec-sand { background: var(--sand); }
+    .sec-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 44px; flex-wrap: wrap; }
+    .sec-tag { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: var(--sage); margin-bottom: 10px; }
+    .sec-h2 { font-size: clamp(30px, 3.6vw, 44px); font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+
+    /* DIRECTIONS SWITCHER */
+    .dir-shell {
+      background: var(--white); border-radius: 28px; padding: 40px;
+      border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(15, 23, 42, 0.04);
+    }
+    .dir-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 36px; }
+    .d-tab {
+      padding: 12px 22px; border-radius: 999px; background: var(--bg);
+      border: 1px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 700;
+      transition: all 0.2s;
+    }
+    .d-tab.active, .d-tab:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .dir-body { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; }
+    .dir-price-row { display: flex; gap: 28px; margin: 24px 0; padding: 20px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .dir-price-row small { display: block; font-size: 12px; color: var(--muted); }
+    .dir-price-row b { font-size: 24px; color: var(--sage); }
+    .dir-img { height: 340px; border-radius: 20px; overflow: hidden; }
+    .dir-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* DOCTORS */
+    .docs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .doc-card {
+      background: var(--white); border-radius: 24px; overflow: hidden;
+      border: 1px solid var(--line); transition: transform 0.25s;
+    }
+    .doc-card:hover { transform: translateY(-4px); }
+    .doc-photo { height: 330px; overflow: hidden; background: #e2e8f0; }
+    .doc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .doc-info { padding: 24px; }
+    .doc-exp { font-size: 12px; font-weight: 700; color: var(--sage); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 6px; }
+    .doc-info h3 { font-size: 20px; margin-bottom: 6px; }
+    .doc-info p { font-size: 14px; color: var(--muted); }
+
+    /* INSTALLMENT CALCULATOR */
+    .inst-box {
+      background: var(--ink); color: #fff; border-radius: 28px; padding: 52px;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 52px; align-items: center;
+    }
+    .inst-amount { font-size: 42px; font-weight: 800; color: #5EEAD4; }
+    input[type="range"].med-range { width: 100%; accent-color: #14B8A6; margin: 18px 0 32px; cursor: pointer; }
+    .term-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .term-btn {
+      padding: 16px; border-radius: 14px; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.14); color: #fff; font-weight: 700; font-size: 15px;
+    }
+    .term-btn.active { background: var(--sage); border-color: var(--sage); }
+    .inst-result {
+      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 22px; padding: 32px;
+    }
+    .inst-monthly { font-size: 44px; font-weight: 800; margin: 8px 0; }
+
+    /* FOOTER */
+    footer { background: var(--white); border-top: 1px solid var(--line); padding: 64px 0 32px; }
+    .f-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 36px; margin-bottom: 40px; }
+    .f-grid h5 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--sage); margin-bottom: 14px; }
+    .f-grid a, .f-grid p { display: block; font-size: 14px; color: var(--muted); text-decoration: none; margin-bottom: 8px; }
+    .f-end { padding-top: 22px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+
+    /* MODAL */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.65); backdrop-filter: blur(6px); z-index: 90; display: none; align-items: center; justify-content: center; padding: 24px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: var(--white); border-radius: 24px; padding: 36px; max-width: 440px; width: 100%; position: relative; }
+    .modal input { width: 100%; padding: 14px 16px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 12px; font-size: 14px; }
+
+    @media (max-width: 1024px) {
+      .hero-grid, .dir-body, .docs-grid, .inst-box, .f-grid { grid-template-columns: 1fr; }
+      .glass-rating { position: static; width: 100%; margin-top: 16px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav-inner">
+      <a href="#" class="brand"><span class="brand-pill"></span>DENTAL LAB</a>
+      <nav>
+        <a href="#directions">Направления</a>
+        <a href="#doctors">Врачи</a>
+        <a href="#installment">Рассрочка 0%</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <button class="btn btn-sage" onclick="openModal()">Записаться на приём</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">Цифровая стоматология • КТ-диагностика 3D</div>
+        <h1>Спокойное лечение зубов <em>без боли</em> и страха</h1>
+        <p>Планируем улыбку в 3D до начала лечения, работаем под дентальным микроскопом Leica и даём письменную гарантию на имплантацию до 15 лет.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button class="btn btn-sage" onclick="openModal()">Записаться на 3D-диагностику</button>
+          <a href="#installment" class="btn btn-ghost">Рассчитать рассрочку 0%</a>
+        </div>
+        <div class="hero-features">
+          <div class="hf-item"><span class="hf-dot"></span>Фиксированный финансовый план до старта лечения</div>
+          <div class="hf-item"><span class="hf-dot"></span>Цифровое сканирование 3Shape вместо неприятных слепков</div>
+          <div class="hf-item"><span class="hf-dot"></span>Возможность лечения во сне под контролем анестезиолога</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1400&q=85" alt="Современный кабинет клиники Dental Lab">
+        </div>
+        <div class="glass-rating">
+          <div class="gr-top">
+            <span class="gr-score">5.0</span>
+            <span class="gr-stars">★★★★★</span>
+          </div>
+          <div class="gr-sub">Рейтинг на Яндекс Картах • 420+ подтверждённых отзывов пациентов</div>
+          <button class="btn btn-sage" style="width:100%;" onclick="openModal()">Записаться на 3D-диагностику</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="directions">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">Направления клиники</div>
+          <h2 class="sec-h2">Цифровые протоколы лечения</h2>
+        </div>
+      </div>
+
+      <div class="dir-shell">
+        <div class="dir-tabs" id="dirTabs">
+          <button class="d-tab active" data-idx="0">Имплантация</button>
+          <button class="d-tab" data-idx="1">Элайнеры и брекеты</button>
+          <button class="d-tab" data-idx="2">Виниры E-max</button>
+          <button class="d-tab" data-idx="3">Лечение под микроскопом</button>
+        </div>
+
+        <div class="dir-body">
+          <div>
+            <h3 id="dTitle" style="font-size:30px;margin-bottom:14px;"></h3>
+            <p id="dDesc" style="color:var(--muted);font-size:15px;"></p>
+            <div class="dir-price-row">
+              <div><small>Стоимость под ключ</small><b id="dPrice"></b></div>
+              <div><small>Ориентировочный срок</small><b id="dTerm" style="color:var(--ink);"></b></div>
+            </div>
+            <button class="btn btn-sage" onclick="openModal()">Получить план лечения</button>
+          </div>
+          <div class="dir-img">
+            <img id="dImg" src="" alt="Направление клиники">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-sand" id="doctors">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag">Команда специалистов</div>
+          <h2 class="sec-h2">Ведущие врачи клиники</h2>
+        </div>
+      </div>
+      <div class="docs-grid">
+        <article class="doc-card">
+          <div class="doc-photo"><img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=85" alt="Доктор Соколов"></div>
+          <div class="doc-info">
+            <div class="doc-exp">Стаж 14 лет • Главный врач</div>
+            <h3>Андрей Соколов</h3>
+            <p>Хирург-имплантолог, эксперт по одномоментной имплантации Straumann и навигационной хирургии.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="doc-photo"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85" alt="Доктор Морозова"></div>
+          <div class="doc-info">
+            <div class="doc-exp">Стаж 11 лет • Ортодонт</div>
+            <h3>Екатерина Морозова</h3>
+            <p>Специалист по цифровому исправлению прикуса на прозрачных элайнерах и керамических системах.</p>
+          </div>
+        </article>
+        <article class="doc-card">
+          <div class="doc-photo"><img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=85" alt="Доктор Громова"></div>
+          <div class="doc-info">
+            <div class="doc-exp">Стаж 9 лет • Ортопед</div>
+            <h3>Мария Громова</h3>
+            <p>Эстетическое микропротезирование, ультратонкие керамические виниры E-max и тотальная реабилитация.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="installment">
+    <div class="wrap">
+      <div class="inst-box">
+        <div>
+          <div class="sec-tag" style="color:#5EEAD4;">Без переплат и первого взноса</div>
+          <h2 class="sec-h2" style="color:#fff;margin-bottom:26px;">Калькулятор рассрочки 0%</h2>
+          <div style="display:flex;justify-content:space-between;align-items:baseline;">
+            <span style="color:#CBD5E1;font-size:14px;">Сумма плана лечения</span>
+            <span class="inst-amount" id="instSum">180 000 ₽</span>
+          </div>
+          <input type="range" min="30000" max="500000" step="10000" value="180000" class="med-range" id="instRange">
+          <div style="font-size:13px;color:#94A3B8;margin-bottom:12px;">Выберите комфортный срок рассрочки:</div>
+          <div class="term-btns" id="termBtns">
+            <button class="term-btn" data-m="6">6 месяцев</button>
+            <button class="term-btn active" data-m="12">12 месяцев</button>
+            <button class="term-btn" data-m="24">24 месяца</button>
+          </div>
+        </div>
+        <div class="inst-result">
+          <div style="font-size:13px;color:#94A3B8;">Ежемесячный платёж (0% переплаты)</div>
+          <div class="inst-monthly" id="instMonthly">15 000 ₽ / мес</div>
+          <div style="font-size:13px;color:#5EEAD4;margin-bottom:24px;">Одобрение за 5 минут по паспорту прямо в клинике</div>
+          <button class="btn btn-sage" style="width:100%;" onclick="openModal()">Оформить рассрочку на приёме</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contacts">
+    <div class="wrap">
+      <div class="f-grid">
+        <div>
+          <a href="#" class="brand" style="margin-bottom:12px;"><span class="brand-pill"></span>DENTAL LAB</a>
+          <p>Клиника цифровой стоматологии. Лицензия № Л041-01137-77/00584129.</p>
+        </div>
+        <div>
+          <h5>Направления</h5>
+          <a href="#directions">Имплантация</a>
+          <a href="#directions">Элайнеры</a>
+          <a href="#directions">Виниры E-max</a>
+          <a href="#directions">Микроскоп</a>
+        </div>
+        <div>
+          <h5>Пациентам</h5>
+          <a href="#doctors">Команда врачей</a>
+          <a href="#installment">Рассрочка 0%</a>
+          <a href="#contacts">Налоговый вычет 13%</a>
+        </div>
+        <div>
+          <h5>Контакты</h5>
+          <p>Москва, Пречистенская наб., 17</p>
+          <p>+7 (495) 642-19-80</p>
+          <p>Ежедневно 09:00 — 21:00</p>
+        </div>
+      </div>
+      <div class="f-end">
+        <span>© 2026 DENTAL LAB CLINIC</span>
+        <span>Демо-проект портфолио • Medical Premium / Soft Glassmorphism</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-bg" id="medModal" onclick="if(event.target===this) closeModal()">
+    <div class="modal">
+      <button onclick="closeModal()" style="position:absolute;top:16px;right:18px;background:none;border:none;font-size:24px;">×</button>
+      <div class="sec-tag">Запись на диагностику</div>
+      <h3 style="font-size:24px;margin-bottom:8px;">3D-консультация врача</h3>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:18px;">Координатор подберёт удобное время и пришлёт подтверждение в WhatsApp/Telegram.</p>
+      <form onsubmit="event.preventDefault(); alert('Вы записаны! Администратор клиники свяжется с вами в течение 5 минут.'); closeModal();">
+        <input type="text" required placeholder="Ваше имя">
+        <input type="tel" required placeholder="+7 (999) 000-00-00">
+        <button type="submit" class="btn btn-sage" style="width:100%;">Подтвердить запись</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const dirs = [
+      { title: 'Цифровая имплантация Straumann / Osstem', desc: 'Установка импланта по 3D-хирургическому шаблону без разрезов и швов. Сразу после операции фиксируем эстетичную временную коронку, а через 3–4 месяца — постоянную из диоксида циркония.', price: 'от 44 000 ₽', term: '1 визит + 3 мес.', img: 'https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Прозрачные элайнеры и самолигирующие брекеты', desc: 'Компьютерное 3D-моделирование результата ClinCheck позволяет увидеть вашу будущую улыбку ещё до начала ортодонтического лечения. Незаметны при общении и не меняют дикцию.', price: 'от 145 000 ₽', term: '8 — 14 месяцев', img: 'https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Ультратонкие керамические виниры E-max', desc: 'Толщина пластинки всего 0,3 мм — минимальная щадящая обработка эмали. Естественная полупрозрачность режущего края, ручная доработка зубным техником.', price: 'от 38 000 ₽ / зуб', term: '10 — 14 дней', img: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85' },
+      { title: 'Лечение каналов и кариеса под микроскопом Leica', desc: '25-кратное оптическое увеличение позволяет сохранить даже сложные зубы, удалить только поражённые ткани и выполнить незаметную художественную реставрацию.', price: 'от 8 900 ₽', term: '1 — 2 визита', img: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=1000&q=85' }
+    ];
+    function showDir(i) {
+      const d = dirs[i];
+      document.getElementById('dTitle').textContent = d.title;
+      document.getElementById('dDesc').textContent = d.desc;
+      document.getElementById('dPrice').textContent = d.price;
+      document.getElementById('dTerm').textContent = d.term;
+      document.getElementById('dImg').src = d.img;
+      document.querySelectorAll('#dirTabs .d-tab').forEach((b, idx) => b.classList.toggle('active', idx === i));
+    }
+    document.querySelectorAll('#dirTabs .d-tab').forEach(b => b.addEventListener('click', () => showDir(Number(b.dataset.idx))));
+    showDir(0);
+
+    let months = 12;
+    const instRange = document.getElementById('instRange');
+    function calcInst() {
+      const sum = Number(instRange.value);
+      const m = Math.round(sum / months);
+      document.getElementById('instSum').textContent = `${sum.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('instMonthly').textContent = `${m.toLocaleString('ru-RU')} ₽ / мес`;
+    }
+    instRange.addEventListener('input', calcInst);
+    document.querySelectorAll('#termBtns .term-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#termBtns .term-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); months = Number(b.dataset.m); calcInst();
+    }));
+    calcInst();
+
+    function openModal() { document.getElementById('medModal').classList.add('open'); }
+    function closeModal() { document.getElementById('medModal').classList.remove('open'); }
+  </script>
+</body>
+</html>

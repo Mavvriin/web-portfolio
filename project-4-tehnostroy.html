@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ТЕХНОСТРОЙ / ПРОЕКТ — Капитальный ремонт квартир по фиксированной смете</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --white: #FFFFFF;
+      --ink: #141619;
+      --muted: #5C6270;
+      --line: #D6DAE2;
+      --accent: #0057FF;
+      --accent-dark: #0041C4;
+      --accent-soft: #EBF1FF;
+      --sans: 'IBM Plex Sans', 'Segoe UI', system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'Consolas', monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    button, input { font-family: inherit; }
+    button { cursor: pointer; }
+    .mono { font-family: var(--mono); }
+
+    /* SWISS TOP TECH BAR */
+    .tech-strip {
+      background: var(--ink); color: #D4D8E1;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px;
+      border-bottom: 1px solid #2A2E37;
+    }
+    .grid-wrap { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+    .tech-strip-inner {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 9px 0; flex-wrap: wrap; gap: 12px;
+    }
+    .tech-strip b { color: #fff; }
+    .status-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: #22C55E; margin-right: 6px;
+    }
+
+    header.main-head {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .head-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px; gap: 24px;
+    }
+    .logo {
+      font-weight: 700; font-size: 17px; letter-spacing: 0.8px;
+      text-decoration: none; color: var(--ink);
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo-slash { color: var(--accent); font-family: var(--mono); font-weight: 700; }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted); font-size: 13px; font-weight: 600;
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .head-right { display: flex; align-items: center; gap: 18px; }
+    .head-phone { font-family: var(--mono); font-size: 13px; font-weight: 700; color: var(--ink); text-decoration: none; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 20px; border-radius: 4px; font-size: 13px; font-weight: 600;
+      border: 1px solid transparent; text-decoration: none; transition: all 0.15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: var(--white); color: var(--ink); border-color: var(--line); }
+    .btn-outline:hover { border-color: var(--ink); }
+
+    /* SWISS HERO — FULL WIDTH TYPOGRAPHY + PANORAMIC HOTSPOT PHOTO */
+    .hero {
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      padding: 44px 0 56px;
+    }
+    .hero-top-grid {
+      display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: end;
+      padding-bottom: 28px; border-bottom: 1px solid var(--line); margin-bottom: 28px;
+    }
+    .kicker {
+      font-family: var(--mono); font-size: 12px; color: var(--accent);
+      font-weight: 700; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 14px;
+    }
+    .hero-h1 {
+      font-size: clamp(34px, 4.4vw, 62px); line-height: 1.04; font-weight: 700;
+      letter-spacing: -1.4px; max-width: 1020px;
+    }
+    .hero-h1 span { color: var(--accent); }
+    .hero-specs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      border: 1px solid var(--line); background: var(--bg); margin-bottom: 28px;
+    }
+    .spec-cell {
+      padding: 16px 20px; border-right: 1px solid var(--line);
+    }
+    .spec-cell:last-child { border-right: none; }
+    .spec-cell small { display: block; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; }
+    .spec-cell b { font-family: var(--mono); font-size: 18px; color: var(--ink); }
+
+    /* PANORAMIC PHOTO */
+    .pano-wrap {
+      position: relative; width: 100%; height: 520px;
+      border: 1px solid var(--line); overflow: hidden; background: #1c1f24;
+    }
+    .pano-wrap > img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 60%;
+    }
+    .pano-overlay-bar {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(20, 22, 25, 0.86); backdrop-filter: blur(8px);
+      color: #fff; padding: 14px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--mono); font-size: 12px; flex-wrap: wrap; gap: 12px;
+    }
+
+    /* SECTION COMMON */
+    .sec { padding: 80px 0; border-bottom: 1px solid var(--line); }
+    .sec-white { background: var(--white); }
+    .sec-header {
+      display: grid; grid-template-columns: 260px 1fr; gap: 32px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--line); margin-bottom: 40px;
+    }
+    .sec-idx { font-family: var(--mono); font-size: 12px; color: var(--accent); font-weight: 700; }
+    .sec-h2 { font-size: clamp(26px, 3vw, 40px); font-weight: 700; letter-spacing: -0.8px; line-height: 1.1; }
+
+    /* CALCULATOR + STICKY RECEIPT */
+    .calc-layout {
+      display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 32px; align-items: start;
+    }
+    .calc-panel {
+      background: var(--white); border: 1px solid var(--line); padding: 36px;
+    }
+    .field-block { padding-bottom: 28px; margin-bottom: 28px; border-bottom: 1px solid var(--line); }
+    .field-block:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .field-label {
+      font-family: var(--mono); font-size: 11px; text-transform: uppercase;
+      color: var(--muted); font-weight: 700; letter-spacing: 0.8px; margin-bottom: 14px; display: block;
+    }
+    .seg-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .seg-btn {
+      padding: 13px 16px; background: var(--bg); border: 1px solid var(--line);
+      font-size: 14px; font-weight: 600; color: var(--ink); text-align: center;
+      transition: all 0.15s;
+    }
+    .seg-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+    .area-row { display: grid; grid-template-columns: 1.5fr 1fr; gap: 28px; align-items: center; }
+    .area-val-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .area-num { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--accent); }
+    input[type="range"].swiss-range { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .bath-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+    .class-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .cls-card {
+      padding: 18px; background: var(--bg); border: 1px solid var(--line);
+      text-align: left; transition: all 0.15s;
+    }
+    .cls-card.active { background: var(--accent-soft); border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+    .cls-card b { display: block; font-size: 15px; margin-bottom: 4px; }
+    .cls-card .mono { font-size: 13px; color: var(--accent); font-weight: 700; display: block; margin-bottom: 6px; }
+    .cls-card small { font-size: 12px; color: var(--muted); display: block; }
+
+    .opts-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .opt-check {
+      display: flex; gap: 10px; align-items: flex-start;
+      padding: 14px; border: 1px solid var(--line); background: var(--bg); cursor: pointer;
+    }
+    .opt-check input { accent-color: var(--accent); width: 16px; height: 16px; margin-top: 3px; }
+    .opt-check b { display: block; font-size: 13px; }
+    .opt-check small { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+    /* STICKY RECEIPT */
+    .receipt {
+      position: sticky; top: 88px;
+      background: var(--ink); color: #fff; padding: 32px;
+      border-top: 4px solid var(--accent);
+    }
+    .rec-head {
+      display: flex; justify-content: space-between; font-family: var(--mono);
+      font-size: 11px; color: #9CA3B2; padding-bottom: 16px; border-bottom: 1px solid #2C303A;
+      margin-bottom: 20px;
+    }
+    .rec-total-label { font-size: 12px; color: #9CA3B2; text-transform: uppercase; letter-spacing: 1px; }
+    .rec-total { font-family: var(--mono); font-size: 36px; font-weight: 700; margin: 4px 0 6px; }
+    .rec-m2 { font-family: var(--mono); font-size: 13px; color: #60A5FA; margin-bottom: 22px; }
+    .rec-rows { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; font-size: 13px; }
+    .rec-rows li {
+      display: flex; justify-content: space-between; padding-bottom: 10px;
+      border-bottom: 1px dashed #2E333E; color: #D4D8E1;
+    }
+    .rec-rows b { font-family: var(--mono); color: #fff; }
+
+    /* TABLE & STAGES */
+    .stage-tabs { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); margin-bottom: 24px; background: var(--bg); }
+    .st-tab {
+      padding: 18px 20px; border: none; border-right: 1px solid var(--line);
+      background: transparent; text-align: left; transition: all 0.15s;
+    }
+    .st-tab:last-child { border-right: none; }
+    .st-tab.active { background: var(--accent); color: #fff; }
+    .st-tab .mono { font-size: 11px; opacity: 0.8; display: block; margin-bottom: 4px; }
+    .st-tab b { font-size: 14px; }
+
+    .stage-detail {
+      background: var(--bg); border: 1px solid var(--line); padding: 24px 28px;
+      margin-bottom: 36px; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .stage-checks { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; font-weight: 500; }
+
+    .eng-table { width: 100%; border-collapse: collapse; background: var(--white); border: 1px solid var(--line); font-size: 14px; }
+    .eng-table th, .eng-table td { padding: 15px 20px; border: 1px solid var(--line); text-align: left; }
+    .eng-table th { background: var(--bg); font-family: var(--mono); font-size: 12px; text-transform: uppercase; }
+    .eng-table td.c { text-align: center; font-family: var(--mono); font-weight: 700; }
+    .ok { color: var(--accent); }
+    .no { color: #B4BAC7; }
+
+    /* OBJECTS GALLERY */
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .case-card { background: var(--white); border: 1px solid var(--line); display: flex; flex-direction: column; }
+    .case-img { height: 240px; position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
+    .case-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+    .case-card:hover .case-img img { transform: scale(1.04); }
+    .case-tag {
+      position: absolute; top: 12px; left: 12px; background: var(--ink); color: #fff;
+      font-family: var(--mono); font-size: 11px; padding: 5px 10px;
+    }
+    .case-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .case-body h3 { font-size: 19px; margin-bottom: 14px; }
+    .case-metrics {
+      display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line);
+      background: var(--bg); margin-bottom: 18px;
+    }
+    .cm { padding: 10px 12px; border-right: 1px solid var(--line); }
+    .cm:last-child { border-right: none; }
+    .cm small { display: block; font-size: 10px; color: var(--muted); text-transform: uppercase; }
+    .cm b { font-family: var(--mono); font-size: 14px; }
+
+    /* FOOTER */
+    footer { background: var(--ink); color: #D4D8E1; padding: 68px 0 32px; }
+    .f-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1.2fr; gap: 36px; padding-bottom: 44px; border-bottom: 1px solid #2A2E37; }
+    .f-grid h5 { font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: #60A5FA; letter-spacing: 1px; margin-bottom: 14px; }
+    .f-grid p, .f-grid a { display: block; font-size: 13px; color: #9CA3B2; text-decoration: none; margin-bottom: 8px; }
+    .f-form input {
+      width: 100%; padding: 11px 14px; background: #1D2026; border: 1px solid #323743;
+      color: #fff; font-size: 13px; margin-bottom: 10px; border-radius: 4px;
+    }
+    .f-bottom { padding-top: 24px; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: #6B7280; flex-wrap: wrap; gap: 12px; }
+
+    /* MODAL */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(20,22,25,0.72); backdrop-filter: blur(4px);
+      z-index: 100; display: none; align-items: center; justify-content: center; padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--white); border: 1px solid var(--ink); width: 100%; max-width: 620px;
+      padding: 32px; position: relative; max-height: 90vh; overflow-y: auto;
+    }
+    .m-close { position: absolute; top: 14px; right: 18px; background: none; border: none; font-size: 26px; color: var(--ink); }
+    .bom-table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 13px; }
+    .bom-table th, .bom-table td { padding: 10px 12px; border: 1px solid var(--line); text-align: left; }
+    .bom-table th { background: var(--bg); font-family: var(--mono); font-size: 11px; }
+
+    @media (max-width: 1024px) {
+      .hero-top-grid, .calc-layout, .sec-header, .cases-grid, .f-grid { grid-template-columns: 1fr; }
+      .hero-specs, .stage-tabs, .class-cards, .opts-grid, .area-row { grid-template-columns: 1fr; }
+      .nav-links, .head-phone { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="tech-strip">
+    <div class="grid-wrap tech-strip-inner">
+      <div><span class="status-dot"></span>Приём объектов на <b>декабрь — январь</b> • СРО № 0492.04-2026</div>
+      <div>Пн–Сб 09:00–20:00 • Технадзор по СП 71.13330 • Гарантия <b>5 лет</b> по договору</div>
+    </div>
+  </div>
+
+  <header class="main-head">
+    <div class="grid-wrap head-inner">
+      <a href="#" class="logo">ТЕХНОСТРОЙ <span class="logo-slash">/</span> ПРОЕКТ</a>
+      <nav class="nav-links">
+        <a href="#hotspots">Узлы и цены</a>
+        <a href="#calc">Калькулятор сметы</a>
+        <a href="#tariffs">Тарифы и этапы</a>
+        <a href="#cases">Реальные сметы</a>
+      </nav>
+      <div class="head-right">
+        <a href="tel:+74957812240" class="head-phone">+7 (495) 781-22-40</a>
+        <button class="btn btn-primary" onclick="openLeadModal('Вызов инженера-замерщика')">Вызвать замерщика</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hotspots">
+    <div class="grid-wrap">
+      <div class="hero-top-grid">
+        <div>
+          <div class="kicker">Инженерный ремонт и строительство • Москва и МО</div>
+          <h1 class="hero-h1">Капитальный ремонт квартир с <span>фиксацией цены в договоре</span> до рубля</h1>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="#calc" class="btn btn-primary">Рассчитать смету онлайн</a>
+          <a href="#cases" class="btn btn-outline">Примеры ведомостей</a>
+        </div>
+      </div>
+
+      <div class="hero-specs">
+        <div class="spec-cell"><small>Фиксация бюджета</small><b>± 0% к смете</b></div>
+        <div class="spec-cell"><small>Контроль качества</small><b>38 точек СП/ГОСТ</b></div>
+        <div class="spec-cell"><small>Фотоотчётность</small><b>Каждые 48 часов</b></div>
+        <div class="spec-cell"><small>Оплата работ</small><b>Поэтапно по актам</b></div>
+      </div>
+
+      <div class="pano-wrap">
+        <img src="https://images.unsplash.com/photo-1635321349581-d3a6ff81a9a6?auto=format&fit=crop&w=1800&q=85" alt="Современный инженерный ремонт квартиры">
+        <div class="pano-overlay-bar">
+          <span>ОБЪЕКТ: ЖК «СИМВОЛ», 78 М² • СРОК РЕМОНТА: 82 ДНЯ • БЮДЖЕТ ПОД КЛЮЧ: 2 140 000 ₽</span>
+          <span>ГАРАНТИЯ 3 ГОДА</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CALCULATOR -->
+  <section class="sec" id="calc">
+    <div class="grid-wrap">
+      <div class="sec-header">
+        <div class="sec-idx">01 / ИНЖЕНЕРНЫЙ КАЛЬКУЛЯТОР</div>
+        <h2 class="sec-h2">Предварительная смета ремонта за 30 секунд</h2>
+      </div>
+
+      <div class="calc-layout">
+        <div class="calc-panel">
+          <div class="field-block">
+            <span class="field-label">1. Тип объекта</span>
+            <div class="seg-group" id="objTypeGroup">
+              <button class="seg-btn active" data-mult="1" data-name="Новостройка">Новостройка</button>
+              <button class="seg-btn" data-mult="1.15" data-name="Вторичка">Вторичка (+демонтаж)</button>
+              <button class="seg-btn" data-mult="1.22" data-name="Загородный дом">Загородный дом</button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <div class="area-row">
+              <div>
+                <div class="area-val-head">
+                  <span class="field-label" style="margin:0;">2. Площадь по полу</span>
+                  <span class="area-num" id="areaDisp">68 м²</span>
+                </div>
+                <input type="range" min="25" max="200" step="1" value="68" class="swiss-range" id="areaSlider">
+              </div>
+              <div>
+                <span class="field-label">Санузлы</span>
+                <div class="bath-group" id="bathGroup">
+                  <button class="seg-btn active" data-baths="1">1</button>
+                  <button class="seg-btn" data-baths="2">2</button>
+                  <button class="seg-btn" data-baths="3">3+</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="field-label">3. Класс ремонта</span>
+            <div class="class-cards" id="classGroup">
+              <button class="cls-card" data-work="12500" data-mat="6500" data-name="Базовый / White Box">
+                <b>Базовый / White Box</b>
+                <span class="mono">от 12 500 ₽/м²</span>
+                <small>Стяжка, штукатурка, разводка электрики и труб</small>
+              </button>
+              <button class="cls-card active" data-work="19500" data-mat="10500" data-name="Комфорт под ключ">
+                <b>Комфорт под ключ</b>
+                <span class="mono">от 19 500 ₽/м²</span>
+                <small>Полный цикл чистовой отделки, сантехника, свет</small>
+              </button>
+              <button class="cls-card" data-work="28500" data-mat="15500" data-name="Дизайнерский">
+                <b>Дизайнерский</b>
+                <span class="mono">от 28 500 ₽/м²</span>
+                <small>Скрытые двери, теневые профили, керамогранит XXL</small>
+              </button>
+            </div>
+          </div>
+
+          <div class="field-block">
+            <span class="field-label">4. Дополнительные опции</span>
+            <div class="opts-grid" id="optsGroup">
+              <label class="opt-check">
+                <input type="checkbox" data-per-m2="2400" data-fixed="0" data-name="Дизайн-проект">
+                <div><b>Дизайн-проект</b><small>+ 2 400 ₽/м²</small></div>
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" checked data-per-m2="0" data-fixed="35000" data-name="Закупка черновых">
+                <div><b>Закупка и доставка черновых</b><small>+ 35 000 ₽</small></div>
+              </label>
+              <label class="opt-check">
+                <input type="checkbox" data-per-m2="1800" data-fixed="45000" data-name="Умный дом / электрика">
+                <div><b>Умный дом / электрика</b><small>+ 45 000 ₽ + 1 800/м²</small></div>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="receipt">
+          <div class="rec-head">
+            <span>СМЕТА #TS-2026</span>
+            <span id="recObjLabel">НОВОСТРОЙКА</span>
+          </div>
+          <div class="rec-total-label">Ориентировочный бюджет</div>
+          <div class="rec-total" id="recTotal">2 075 000 ₽</div>
+          <div class="rec-m2" id="recM2">30 515 ₽ / м² (работа + черновые)</div>
+          <ul class="rec-rows">
+            <li><span>Стоимость работ</span><b id="recWork">1 326 000 ₽</b></li>
+            <li><span>Черновые материалы</span><b id="recMat">714 000 ₽</b></li>
+            <li><span>Доп. опции и санузлы</span><b id="recOpts">35 000 ₽</b></li>
+            <li><span>Ориентировочный срок</span><b id="recDays">78 дней</b></li>
+          </ul>
+          <button class="btn btn-primary" style="width:100%;" onclick="openLeadModal('Получить смету в Telegram')">Получить смету в Telegram →</button>
+          <p style="font-size:11px;color:#8E95A5;margin-top:12px;text-align:center;">Точная смета до рубля составляется после бесплатного лазерного замера.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARIFFS & STAGES -->
+  <section class="sec sec-white" id="tariffs">
+    <div class="grid-wrap">
+      <div class="sec-header">
+        <div class="sec-idx">02 / СТАНДАРТ ПРИЁМКИ</div>
+        <h2 class="sec-h2">Этапы работ и состав пакетов</h2>
+      </div>
+
+      <div class="stage-tabs" id="stageTabs">
+        <button class="st-tab active" data-st="0"><span class="mono">ЭТАП 01</span><b>Демонтаж и перегородки</b></button>
+        <button class="st-tab" data-st="1"><span class="mono">ЭТАП 02</span><b>Черновая электрика и сантехника</b></button>
+        <button class="st-tab" data-st="2"><span class="mono">ЭТАП 03</span><b>Чистовая отделка</b></button>
+        <button class="st-tab" data-st="3"><span class="mono">ЭТАП 04</span><b>Комплектация и клининг</b></button>
+      </div>
+
+      <div class="stage-detail">
+        <div>
+          <div class="mono" style="font-size:11px;color:var(--accent);font-weight:700;" id="stMeta">СРОК ЭТАПА: 7–12 ДНЕЙ • АКТ СКРЫТЫХ РАБОТ</div>
+          <div style="font-size:16px;font-weight:700;margin-top:4px;" id="stTitle">Возведение перегородок по лазерному уровню с шумоизоляцией</div>
+        </div>
+        <div class="stage-checks" id="stChecks"></div>
+      </div>
+
+      <table class="eng-table">
+        <thead>
+          <tr>
+            <th>Вид работ и контроля</th>
+            <th style="text-align:center;">White Box</th>
+            <th style="text-align:center;">Комфорт</th>
+            <th style="text-align:center;">Дизайнерский</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Лазерный замер, геометрия стен 90° (механизированная штукатурка)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+          <tr><td>Сборка электрощита ABB/IEK, коллекторный узел Rehau с защитой от протечек</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+          <tr><td>Укладка плитки/кварцвинила, покраска стен, монтаж чистовой сантехники</td><td class="c no">—</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+          <tr><td>Теневые профили EuroKraab, двери Invisible, запил керамогранита под 45°</td><td class="c no">—</td><td class="c no">—</td><td class="c ok">✓</td></tr>
+          <tr><td>Персональный инженер технадзора + гарантия 5 лет</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- REAL CASES -->
+  <section class="sec" id="cases">
+    <div class="grid-wrap">
+      <div class="sec-header">
+        <div class="sec-idx">03 / ВЫПОЛНЕННЫЕ ОБЪЕКТЫ</div>
+        <h2 class="sec-h2">Реальные квартиры и точные сметы</h2>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-card">
+          <div class="case-img">
+            <img src="https://images.unsplash.com/photo-1781249144315-8db5ee041f7d?auto=format&fit=crop&w=1200&q=85" alt="ЖК Зиларт">
+            <span class="case-tag">ОБЪЕКТ #241 • КОМФОРТ</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3>ЖК «ЗИЛАРТ» — 2-комнатная квартира</h3>
+              <div class="case-metrics">
+                <div class="cm"><small>Площадь / Срок</small><b>64 м² / 74 дня</b></div>
+                <div class="cm"><small>Итого по актам</small><b>1 482 600 ₽</b></div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openBom(0)">Смотреть ведомость работ</button>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-img">
+            <img src="https://images.unsplash.com/photo-1688646953306-5ec93eab8c06?auto=format&fit=crop&w=1200&q=85" alt="ЖК Сердце Столицы">
+            <span class="case-tag">ОБЪЕКТ #258 • ДИЗАЙНЕРСКИЙ</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3>ЖК «Сердце Столицы» — Евротрёшка</h3>
+              <div class="case-metrics">
+                <div class="cm"><small>Площадь / Срок</small><b>86 м² / 98 дней</b></div>
+                <div class="cm"><small>Итого по актам</small><b>2 318 450 ₽</b></div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openBom(1)">Смотреть ведомость работ</button>
+          </div>
+        </article>
+
+        <article class="case-card">
+          <div class="case-img">
+            <img src="https://images.unsplash.com/photo-1758448511322-8bfc73daf606?auto=format&fit=crop&w=1200&q=85" alt="ЖК Остров">
+            <span class="case-tag">ОБЪЕКТ #264 • ПОД КЛЮЧ</span>
+          </div>
+          <div class="case-body">
+            <div>
+              <h3>ЖК «Остров» — Семейная квартира</h3>
+              <div class="case-metrics">
+                <div class="cm"><small>Площадь / Срок</small><b>118 м² / 124 дня</b></div>
+                <div class="cm"><small>Итого по актам</small><b>3 894 200 ₽</b></div>
+              </div>
+            </div>
+            <button class="btn btn-outline" style="width:100%;" onclick="openBom(2)">Смотреть ведомость работ</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="grid-wrap">
+      <div class="f-grid">
+        <div>
+          <div class="logo" style="color:#fff;margin-bottom:14px;">ТЕХНОСТРОЙ <span class="logo-slash">/</span> ПРОЕКТ</div>
+          <p>ООО «Технострой Проект»</p>
+          <p class="mono">ИНН 7725489120 / ОГРН 1197746128940</p>
+          <p>Член СРО строителей. Работаем строго по договору подряда с поэтапной оплатой.</p>
+        </div>
+        <div>
+          <h5>Офис и шоурум</h5>
+          <p>Москва, ул. Ленинская Слобода, 26</p>
+          <p>БЦ «Омега-2», офис 412</p>
+          <p class="mono">+7 (495) 781-22-40</p>
+          <p>info@tehnostroy-proekt.ru</p>
+        </div>
+        <div>
+          <h5>Схема по договору</h5>
+          <p>01. Бесплатный лазерный замер</p>
+          <p>02. Детальная смета за 24 часа</p>
+          <p>03. Фиксация сроков и штрафов</p>
+          <p>04. Оплата по факту этапов</p>
+        </div>
+        <div>
+          <h5>Обратная связь</h5>
+          <form class="f-form" onsubmit="event.preventDefault(); alert('Заявка принята! Инженер перезвонит в течение 15 минут.'); this.reset();">
+            <input type="text" required placeholder="Ваше имя">
+            <input type="tel" required placeholder="+7 (999) 000-00-00">
+            <button type="submit" class="btn btn-primary" style="width:100%;">Заказать звонок инженера</button>
+          </form>
+        </div>
+      </div>
+      <div class="f-bottom">
+        <span>© 2026 ТЕХНОСТРОЙ / ПРОЕКТ</span>
+        <span>Демо-проект портфолио • Swiss Grid Technical Minimalism</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
+      <button class="m-close" onclick="closeModal()">×</button>
+      <div class="mono" style="font-size:11px;color:var(--accent);font-weight:700;margin-bottom:6px;" id="mTag"></div>
+      <h3 style="font-size:24px;margin-bottom:12px;" id="mTitle"></h3>
+      <div id="mBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Calculator
+    let objMult = 1, objName = 'Новостройка';
+    let baths = 1;
+    let workRate = 19500, matRate = 10500, clsName = 'Комфорт под ключ';
+
+    const areaSlider = document.getElementById('areaSlider');
+    function recalc() {
+      const area = Number(areaSlider.value);
+      document.getElementById('areaDisp').textContent = `${area} м²`;
+
+      const workSum = Math.round(area * workRate * objMult);
+      const matSum = Math.round(area * matRate);
+      let optSum = (baths - 1) * 95000;
+      document.querySelectorAll('#optsGroup input:checked').forEach(ch => {
+        optSum += Number(ch.dataset.fixed) + Number(ch.dataset.perM2) * area;
+      });
+      const total = workSum + matSum + optSum;
+      const perM2 = Math.round(total / area);
+      const days = Math.round(35 + area * 0.62 * objMult + (baths - 1) * 8);
+
+      document.getElementById('recObjLabel').textContent = objName.toUpperCase();
+      document.getElementById('recTotal').textContent = `${total.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('recM2').textContent = `${perM2.toLocaleString('ru-RU')} ₽ / м² (${clsName})`;
+      document.getElementById('recWork').textContent = `${workSum.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('recMat').textContent = `${matSum.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('recOpts').textContent = `${optSum.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('recDays').textContent = `${days} дней`;
+    }
+
+    document.querySelectorAll('#objTypeGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#objTypeGroup .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); objMult = Number(b.dataset.mult); objName = b.dataset.name; recalc();
+    }));
+    document.querySelectorAll('#bathGroup .seg-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#bathGroup .seg-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); baths = Number(b.dataset.baths); recalc();
+    }));
+    document.querySelectorAll('#classGroup .cls-card').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('#classGroup .cls-card').forEach(x => x.classList.remove('active'));
+      b.classList.add('active'); workRate = Number(b.dataset.work); matRate = Number(b.dataset.mat); clsName = b.dataset.name; recalc();
+    }));
+    document.querySelectorAll('#optsGroup input').forEach(i => i.addEventListener('change', recalc));
+    areaSlider.addEventListener('input', recalc);
+    recalc();
+
+    // Stages switcher
+    const stages = [
+      { meta: 'СРОК: 7–12 ДНЕЙ • АКТ СКРЫТЫХ РАБОТ', title: 'Демонтаж, вывоз мусора и возведение перегородок с шумоизоляцией', checks: ['✓ Проверка диагоналей 90°', '✓ Защита входной двери и окон', '✓ Геометрия проёмов под скрытые двери'] },
+      { meta: 'СРОК: 14–22 ДНЯ • ОПРЕССОВКА 6 БАР', title: 'Черновая электрика по ПУЭ, коллекторная сантехника Rehau и стяжка', checks: ['✓ Фотофиксация всех трасс до закрытия', '✓ Опрессовка водоснабжения 24 ч', '✓ Тест УЗО и маркировка щита'] },
+      { meta: 'СРОК: 25–40 ДНЕЙ • ПРОВЕРКА СВЕТОМ ЛОСЕВА', title: 'Подготовка стен Q4, укладка керамогранита/кварцвинила и покраска', checks: ['✓ Запил плитки под 45°', '✓ Теневые примыкания EuroKraab', '✓ Монтаж розеток и трекового света'] },
+      { meta: 'СРОК: 5–7 ДНЕЙ • ФИНАЛЬНЫЙ АКТ', title: 'Установка дверей, санфаянса, встроенной мебели и постстроительный клининг', checks: ['✓ Регулировка фурнитуры', '✓ Проверка всех сценариев света', '✓ Выдача гарантийного сертификата на 5 лет'] }
+    ];
+    function showStage(idx) {
+      const s = stages[idx];
+      document.getElementById('stMeta').textContent = s.meta;
+      document.getElementById('stTitle').textContent = s.title;
+      document.getElementById('stChecks').innerHTML = s.checks.map(c => `<span>${c}</span>`).join('');
+      document.querySelectorAll('#stageTabs .st-tab').forEach((b, i) => b.classList.toggle('active', i === idx));
+    }
+    document.querySelectorAll('#stageTabs .st-tab').forEach(b => b.addEventListener('click', () => showStage(Number(b.dataset.st))));
+    showStage(0);
+
+    // Modals: BOM & Lead
+    const boms = [
+      {
+        tag: 'ВЕДОМОСТЬ #241 • ЖК «ЗИЛАРТ» • 64 М²',
+        title: 'Итоговая смета: 1 482 600 ₽',
+        rows: [
+          ['Перегородки и штукатурка по маякам', '184 м²', '276 000 ₽'],
+          ['Электромонтаж и щит ABB (48 групп)', '1 компл.', '214 500 ₽'],
+          ['Сантехника Rehau + инсталляция Geberit', '1 санузел', '192 000 ₽'],
+          ['Чистовая отделка, кварцвинил и покраска', '64 м²', '488 100 ₽'],
+          ['Черновые материалы с доставкой и подъёмом', '1 партия', '312 000 ₽']
+        ]
+      },
+      {
+        tag: 'ВЕДОМОСТЬ #258 • ЖК «СЕРДЦЕ СТОЛИЦЫ» • 86 М²',
+        title: 'Итоговая смета: 2 318 450 ₽',
+        rows: [
+          ['Возведение ГКЛ-перегородок + шумоизоляция', '210 м²', '364 000 ₽'],
+          ['Электрика, треки 48V, мастер-выключатель', '1 компл.', '348 200 ₽'],
+          ['2 санузла, крупноформат 120×60, запил 45°', '2 зоны', '496 000 ₽'],
+          ['Подготовка Q4, теневые профили, двери Invisible', '86 м²', '642 250 ₽'],
+          ['Черновые материалы и логистика', '1 партия', '468 000 ₽']
+        ]
+      },
+      {
+        tag: 'ВЕДОМОСТЬ #264 • ЖК «ОСТРОВ» • 118 М²',
+        title: 'Итоговая смета: 3 894 200 ₽',
+        rows: [
+          ['Общестроительные работы и наливной пол', '118 м²', '520 000 ₽'],
+          ['Умный дом, климат-контроль, вентиляция', '1 система', '690 000 ₽'],
+          ['3 санузла и постирочная под ключ', '3 зоны', '814 200 ₽'],
+          ['Паркет ёлочкой, микроцемент, покраска', '118 м²', '1 120 000 ₽'],
+          ['Черновые материалы и комплектация', '1 партия', '750 000 ₽']
+        ]
+      }
+    ];
+
+    function openBom(idx) {
+      const b = boms[idx];
+      document.getElementById('mTag').textContent = b.tag;
+      document.getElementById('mTitle').textContent = b.title;
+      document.getElementById('mBody').innerHTML = `
+        <table class="bom-table">
+          <thead><tr><th>Раздел работ</th><th>Объём</th><th>Сумма</th></tr></thead>
+          <tbody>${b.rows.map(r => `<tr><td>${r[0]}</td><td class="mono">${r[1]}</td><td class="mono"><b>${r[2]}</b></td></tr>`).join('')}</tbody>
+        </table>
+        <button class="btn btn-primary" style="width:100%;" onclick="openLeadModal('Запрос аналогичной сметы')">Рассчитать такой же ремонт</button>
+      `;
+      document.getElementById('modalBg').classList.add('open');
+    }
+
+    function openLeadModal(title) {
+      const sum = document.getElementById('recTotal').textContent;
+      const area = document.getElementById('areaDisp').textContent;
+      document.getElementById('mTag').textContent = 'ТЕХНОСТРОЙ / ЗАЯВКА';
+      document.getElementById('mTitle').textContent = title;
+      document.getElementById('mBody').innerHTML = `
+        <p style="font-size:13px;color:var(--muted);margin-bottom:16px;">Расчёт: <b>${objName}, ${area}, ${clsName}</b> — ориентир <b class="mono">${sum}</b></p>
+        <form onsubmit="event.preventDefault(); alert('Смета и подтверждение замера отправлены! Инженер свяжется в течение 15 минут.'); closeModal();">
+          <input type="text" required placeholder="Ваше имя" style="width:100%;padding:12px;border:1px solid var(--line);margin-bottom:10px;">
+          <input type="tel" required placeholder="Телефон или @username в Telegram" style="width:100%;padding:12px;border:1px solid var(--line);margin-bottom:14px;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Отправить заявку</button>
+        </form>
+      `;
+      document.getElementById('modalBg').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modalBg').classList.remove('open'); }
+  </script>
+</body>
+</html>
